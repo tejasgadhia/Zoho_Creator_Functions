@@ -9,15 +9,15 @@ void API_Cloudinary(int rec_id)
     path = path.subString((pos + 1)).trim();
 
     // Follow the same structure, but replace with the name of your app, your view and the public ID zoho gives ( long code before path )
-    file_foto = "https://creator.zohopublic.com/adminuser/appname/YourFormHostingPhotos_View1/" + rec.ID + "/Image/image-download/fbpuQZwu8tPUjwJzRKUkGMD9Qp2zNTWO3trbxGRZq10U2z98B3B0wYjCjq2paakWGWVzthaZPVtqqCp2HqhPSYztT5DA6eQUDvFp/" + path;
+    file_foto = "<CREATOR_PUBLIC_IMAGE_URL_PREFIX>" + rec.ID + "<CREATOR_PUBLIC_IMAGE_URL_SUFFIX>" + path;
     
     //calling api to upload image to cloudinary
     data = map();
-    data.put("api_key", "39585473838398113");
-    data.put("api_secret", "vAJZsqQuQfV20GdzT2oY7og5WsQ");
+    data.put("api_key", "<CLOUDINARY_API_KEY>");
+    data.put("api_secret", "<CLOUDINARY_API_SECRET>");
     data.put("upload_preset", "creator_scripts");
     data.put("file", file_foto);
-    resp = postUrl("https://api.cloudinary.com/v1_1/yourcloudinaryappname/auto/upload", data);
+    resp = postUrl("https://api.cloudinary.com/v1_1/<CLOUDINARY_CLOUD_NAME>/auto/upload", data);
     get_image_id = resp.executeXPath("/root/public_id/text()");
     get_format = resp.executeXPath("/root/format/text()");
     

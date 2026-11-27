@@ -5,14 +5,14 @@ void API_Dropbox(int id)
   get_exte_1 = solution.Carta_Autorizaci_n.getSuffix(".");
  
   headerMap_g1 = { "Content-type" : "application/json" };
-  requestBody_g1 = { "longUrl" : "https://creatorexport.zoho.com/safimedic/safimedic/Soluciones_Report/" + input.id + "/Carta_Autorizaci_n/download/" + solution.Carta_Autorizaci_n + "&privatelink=pzKREneCs2W92YOURZOHOCREATORPRIVIATELINK0Dyerqt5sBgVTVApJehSsjmD07xJOHsSfe4R6367rQJaYDqAsvRrdN6dgNvNa03FmtXD" };
+  requestBody_g1 = { "longUrl" : "<CREATOR_EXPORT_URL_PREFIX>" + input.id + "<CREATOR_EXPORT_URL_MIDDLE>" + solution.Carta_Autorizaci_n + "<CREATOR_EXPORT_URL_SUFFIX>" };
   
   myString_1 = requestBody_g1.toString();
-  response_1 = postUrl("https://www.googleapis.com/urlshortener/v1/url?key=AIzaSyBdFHGOOGLEAPIKEYMDQYct4rWXSdktIL1Q8", myString_1, headerMap_g1);
+  response_1 = postUrl("https://www.googleapis.com/urlshortener/v1/url?key=<GOOGLE_API_KEY>", myString_1, headerMap_g1);
   
   newVar_1 = response_1.executeXPath("/root/id/text()");
   
-  headerMap_d1 = { "Authorization" : "Bearer sEpyGkXhSIAAAAAAAAAAw8qSntzSCJkdBPNgiFjxsPAQxAyGD3LMw5GLbezcu5Ji" };
+  headerMap_d1 = { "Authorization" : "Bearer <DROPBOX_ACCESS_TOKEN>" };
   
   requestBody_d1 = map();
   
